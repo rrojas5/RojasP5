@@ -1,0 +1,121 @@
+﻿<Window x:Class="RojasP5.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Randall Rojas - Sprocket Order Manager"
+        Height="520"
+        Width="760"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0"
+                   Text="Spacely Sprocket Order Manager"
+                   FontSize="20"
+                   FontWeight="Bold"
+                   Margin="0,0,0,15"/>
+
+        <GroupBox Grid.Row="1" Header="Customer Information" Margin="0,0,0,10">
+            <Grid Margin="10">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="120"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Label Grid.Row="0" Grid.Column="0" Content="Customer Name:"/>
+                <TextBox Grid.Row="0" Grid.Column="1" Name="txbCustomerName" Margin="5"/>
+
+                <CheckBox Grid.Row="1"
+                          Grid.Column="1"
+                          Name="chkLocalPickup"
+                          Content="Local Pickup"
+                          Margin="5"
+                          Checked="chkLocalPickup_CheckedChanged"
+                          Unchecked="chkLocalPickup_CheckedChanged"/>
+
+                <StackPanel Grid.Row="2" Grid.ColumnSpan="2" Name="spAddress">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="120"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Label Grid.Row="0" Grid.Column="0" Content="Street:"/>
+                        <TextBox Grid.Row="0" Grid.Column="1" Name="txbStreet" Margin="5"/>
+
+                        <Label Grid.Row="1" Grid.Column="0" Content="City:"/>
+                        <TextBox Grid.Row="1" Grid.Column="1" Name="txbCity" Margin="5"/>
+
+                        <Label Grid.Row="2" Grid.Column="0" Content="State:"/>
+                        <TextBox Grid.Row="2" Grid.Column="1" Name="txbState" Margin="5"/>
+
+                        <Label Grid.Row="3" Grid.Column="0" Content="Zip:"/>
+                        <TextBox Grid.Row="3" Grid.Column="1" Name="txbZip" Margin="5"/>
+                    </Grid>
+                </StackPanel>
+            </Grid>
+        </GroupBox>
+
+        <GroupBox Grid.Row="2" Header="Sprockets in Order" Margin="0,0,0,10">
+            <Grid Margin="10">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <ListBox Grid.Row="0" Name="lbSprockets" Margin="5"/>
+
+                <StackPanel Grid.Row="1"
+                            Orientation="Horizontal"
+                            HorizontalAlignment="Center"
+                            Margin="5">
+                    <Button Name="btnAdd"
+                            Content="Add"
+                            Width="90"
+                            Margin="5"
+                            Click="btnAdd_Click"/>
+
+                    <Button Name="btnRemove"
+                            Content="Remove"
+                            Width="90"
+                            Margin="5"
+                            Click="btnRemove_Click"/>
+
+                    <Button Name="btnUpdate"
+                            Content="Update/Save"
+                            Width="100"
+                            Margin="5"
+                            Click="btnUpdate_Click"/>
+                </StackPanel>
+            </Grid>
+        </GroupBox>
+
+        <Label Grid.Row="3"
+               Name="lblTotal"
+               Content="Total Price: $0.00"
+               FontWeight="Bold"
+               FontSize="14"
+               HorizontalAlignment="Right"/>
+    </Grid>
+</Window>
